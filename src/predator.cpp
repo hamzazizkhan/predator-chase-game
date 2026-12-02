@@ -138,13 +138,17 @@ void predator::UpdatePosition()
 
 void predator::UpdateVelocity(prey& prey)
 {
-    if (PreyDetection(prey)){
-        // change angle to point toward prey
-        attraction(prey);
-        // change speed
-        speed = attraction_speed;
+    if(pred_move){
+        if (PreyDetection(prey)){
+            // change angle to point toward prey
+            attraction(prey);
+            // change speed
+            speed = attraction_speed;
+        }else{
+            speed = original_speed;
+        }
     }else{
-        speed = original_speed;
+        speed = 0.0f;
     }
 
     vx = std::cos(angle) * speed;
@@ -208,13 +212,15 @@ sf::VertexArray predator::RightPredatorConeShape(){
 
 void predator::frame(prey& prey)
 {
-    UpdateRandomAngle();
-    UpdateVelocity(prey);
-    ScreenEdge();
-    UpdatePosition();
-    UpdateWingsPosition();
-    UpdateConePosition();
-    UpdatePreyDead(prey);
+    // UpdateRandomAngle();
+    if(pred_move){
+        UpdateVelocity(prey);
+        ScreenEdge();
+        UpdatePosition();
+        UpdateWingsPosition();
+        UpdateConePosition();
+        UpdatePreyDead(prey);
+    }
 }
 
 bool predator::PreyDetection(prey& prey){
@@ -273,7 +279,8 @@ predator::predator(float start_x, float start_y, float start_angle, float start_
                                                                                 cone_width(1.0f),
                                                                                 attraction_scale(0.02f),
                                                                                 attraction_speed(speed + 1.2f),
-                                                                                prey_dead(false)
+                                                                                prey_dead(false),
+                                                                                pred_move(false)
 {
     InitialVelocityUpdate();
 

@@ -75,6 +75,7 @@ public:
     float vy;
 
     bool prey_dead;
+    bool pred_move;
 
 
     predator(float start_x, float start_y, float start_angle, float start_speed);
