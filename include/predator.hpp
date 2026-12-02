@@ -90,4 +90,5 @@ public:
 
     bool PreyDetection(prey& prey);
 
+    void PlayerUpdateAngle(float dt);
 };

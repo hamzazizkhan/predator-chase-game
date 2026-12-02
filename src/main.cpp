@@ -22,13 +22,19 @@ int main()
 
     window.setFramerateLimit(100);
 
+        sf::Clock gameclock;
+
     while (window.isOpen())
     {
+        float dt = gameclock.restart().asSeconds();
+
         while (const std::optional event = window.pollEvent())
         {
             if (event->is<sf::Event::Closed>())
                 window.close();
         }
+
+        pred.PlayerUpdateAngle(dt);
 
         window.clear();
 

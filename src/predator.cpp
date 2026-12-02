@@ -138,7 +138,7 @@ void predator::UpdatePosition()
 
 void predator::UpdateVelocity(prey& prey)
 {
-    if(pred_move){
+    if(!player){
         if (PreyDetection(prey)){
             // change angle to point toward prey
             attraction(prey);
@@ -147,8 +147,6 @@ void predator::UpdateVelocity(prey& prey)
         }else{
             speed = original_speed;
         }
-    }else{
-        speed = 0.0f;
     }
 
     vx = std::cos(angle) * speed;
@@ -261,6 +259,8 @@ bool predator::PreyDetection(prey& prey){
     return !(has_negative && has_positive);
 }
 
+
+
 predator::predator(float start_x, float start_y, float start_angle, float start_speed) : x(start_x),
                                                                                 y(start_y),
                                                                                 angle(start_angle),
@@ -274,7 +274,7 @@ predator::predator(float start_x, float start_y, float start_angle, float start_
                                                                                 width(25.0f),
                                                                                 height(25.0f),
                                                                                 wing_size(10.0f),
-                                                                                turn_factor(0.3f),
+                                                                                turn_factor(2.0f),
                                                                                 cone_length(200.0f),
                                                                                 cone_width(1.0f),
                                                                                 attraction_scale(0.02f),
@@ -291,4 +291,23 @@ predator::predator(float start_x, float start_y, float start_angle, float start_
     right_pos_y = y + right_y;
 
     UpdateConePosition();
+}
+
+void predator::PlayerUpdateAngle(float dt){
+    if(pred_move){
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)){
+            angle -= turn_factor * dt;
+        }else if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)){
+            angle += turn_factor * dt;
+        }
+
+        // stopping prey
+        if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)){
+            pred_move = false;
+        }
+    }else{
+        if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)){
+            pred_move = true;
+        }
+    }
 }
