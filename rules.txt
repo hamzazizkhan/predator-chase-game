@@ -1,0 +1,112 @@
+===========================================================================================================
+NEXT STEPS
+===========================================================================================================
+predator
+1. attraction when prey in visual cone.
+2. speed up when prey in visual cone.
+3. kill prey when predator enters prey death radius.
+
+prey
+1. repulsion when predator in visual radius
+
+player:
+1. implement playing as predator
+2. implement playing as prey
+3. can only see whats within the visual cone.
+4. when a prey is in its visual cone you can move faster.
+
+objective:
+1. kill all prey
+
+tools:
+1. can enable an ability to see all prey for 1 second.
+
+animations
+1. engage shreyas to create animations 
+
+keep at this for now. build the full simple game and deploy. make available online as beta version.
+===========================================================================================================
+to implement after beta version is deployed
+===========================================================================================================
+1. difficulty levels.
+    1. dodging mechanics for prey (make harder to kill)
+2. collect loot from around the map to buy abilities 
+    1. see all prey ability
+3. possibly create maps.
+4. make it open world 
+===========================================================================================================
+COMPLETE
+===========================================================================================================
+1. attraction when prey in visual cone.
+2. speed up when prey in visual cone.
+3. kill prey when predator enters prey death radius.
+
+prey
+1. repulsion when predator in visual radius
+
+===========================================================================================================
+PREDATOR
+===========================================================================================================
+visible ranges are cones on a 2D plane. 
+prey have smaller cones while predators larger ones.
+
+predator and prey have visible ranges.
+predator has larger visible range -  can see prey from afar.
+prey - smaller
+
+predator lies dormant until it sees prey in its range
+predator initiates stalking (slowly move toward prey)
+
+prey moves at fast speed when it sees predator in its range.
+
+predator has attacking range (smaller than its visible range)
+in this range it springs forward kill the prey (achieved when it enters the kill range of the prey)
+
+prey kill range
+roughly the size of the prey itself. 
+if predator is in this range the prey dies.
+===========================================================================================================
+VELCOCITY
+===========================================================================================================
+cos(theta) - horizontal angle
+sin(theta) - vertical angle
+
+speed * cos(theta) = new postion in x
+speed * sin(theta) = new postion in y
+
+speed = 5 units per time frame. 5/s
+
+your working with pixels so e.g 1 pixel per second.
+
+
+you want to move from point A to B
+move in the x direction a certain amount. 
+move in the y direction a certain amount. 
+
+the hypotenuse is the magnitude/speed. its how far you move.
+so lets say in one second you should 5 pixels.
+
+3 parts of a RIGHT ANGLED TRIANGLE
+- hypotenuse, opposite, adjacent
+
+hypotenuse = 5 
+adjacent
+opposite
+
+adjacent = CAH
+
+cos(theta) = adjacnet/hypotenuse.
+
+opposite = SOH 
+
+sin(theta) = opposite/hypotenuse.
+
+
+velcoty x = cos(theta) * speed/magnitude
+velocity y = sin(theta) * speed/magnitude
+
+
+
+===========================================================================================================
+MEMORY RULES 
+===========================================================================================================
