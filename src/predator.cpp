@@ -136,17 +136,28 @@ void predator::UpdatePosition()
     y = y + vy;
 }
 
+void predator::UpdateVelocityPlayer(prey& prey)
+{
+    if (PreyDetection(prey)){
+        // change speed
+        speed = attraction_speed;
+    }else{
+        speed = original_speed;
+    }
+
+    vx = std::cos(angle) * speed;
+    vy = std::sin(angle) * speed;
+}
+
 void predator::UpdateVelocity(prey& prey)
 {
-    if(!player){
-        if (PreyDetection(prey)){
-            // change angle to point toward prey
-            attraction(prey);
-            // change speed
-            speed = attraction_speed;
-        }else{
-            speed = original_speed;
-        }
+    if (PreyDetection(prey)){
+        // change angle to point toward prey
+        attraction(prey);
+        // change speed
+        speed = attraction_speed;
+    }else{
+        speed = original_speed;
     }
 
     vx = std::cos(angle) * speed;
@@ -210,14 +221,25 @@ sf::VertexArray predator::RightPredatorConeShape(){
 
 void predator::frame(prey& prey)
 {
-    // UpdateRandomAngle();
-    if(pred_move){
+    if(!player){
+        UpdateRandomAngle();
         UpdateVelocity(prey);
         ScreenEdge();
         UpdatePosition();
         UpdateWingsPosition();
         UpdateConePosition();
         UpdatePreyDead(prey);
+    }
+
+    if(player){
+        if(pred_move){
+            UpdateVelocityPlayer(prey);
+            // ScreenEdge();
+            UpdatePosition();
+            UpdateWingsPosition();
+            UpdateConePosition();
+            UpdatePreyDead(prey);
+        }
     }
 }
 
@@ -278,7 +300,7 @@ predator::predator(float start_x, float start_y, float start_angle, float start_
                                                                                 cone_length(200.0f),
                                                                                 cone_width(1.0f),
                                                                                 attraction_scale(0.02f),
-                                                                                attraction_speed(speed + 1.2f),
+                                                                                attraction_speed(speed + 2.0f),
                                                                                 prey_dead(false),
                                                                                 pred_move(false)
 {
@@ -291,6 +313,7 @@ predator::predator(float start_x, float start_y, float start_angle, float start_
     right_pos_y = y + right_y;
 
     UpdateConePosition();
+
 }
 
 void predator::PlayerUpdateAngle(float dt){

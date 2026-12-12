@@ -23,7 +23,7 @@ private:
     void UpdateAngleAndSpeed(predator& pred);
 
 
-    void UpdateVelocity(predator& pred);
+    void UpdateVelocity();
 
 
     void UpdatePosition();
@@ -52,6 +52,7 @@ public:
     float edge_dy;
 
     bool pred_detected;
+    bool prey_move;
 
 
     prey(float start_x, float start_y, float start_speed);
@@ -67,4 +68,6 @@ public:
     void repulsion(predator& pred);
 
     void frame(predator& pred);
+
+    void PlayerUpdateAngle(float dt);
 };

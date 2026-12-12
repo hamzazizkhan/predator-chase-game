@@ -28,6 +28,8 @@ private:
 
     void UpdatePosition();
 
+    void UpdateVelocityPlayer(prey& prey);
+
     void UpdateVelocity(prey& prey);
 
     void attraction(prey& prey);

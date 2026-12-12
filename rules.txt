@@ -15,6 +15,25 @@ player:
 3. can only see whats within the visual cone.
 4. when a prey is in its visual cone you can move faster.
 
+1. Finish your current SFML game
+   
+   Implement the visibility mask, controls, scoring and game mechanics.
+2. Decouple SFML from the game logic
+   
+   Make your predator and prey classes independent of the graphics library.
+3. Implement a raylib renderer
+   
+   Keep the existing SFML desktop version if you want.
+4. Learn Emscripten
+   
+   Compile your C++ game into WebAssembly.
+5. Publish on GitHub Pages or itch.io
+   
+   Share a URL that anyone can use to play.
+6. Eventually implement multiplayer
+   
+   Develop your own C++ game server on Linux.
+
 objective:
 1. kill all prey
 
@@ -34,6 +53,7 @@ to implement after beta version is deployed
     1. see all prey ability
 3. possibly create maps.
 4. make it open world 
+
 ===========================================================================================================
 COMPLETE
 ===========================================================================================================
@@ -43,6 +63,29 @@ COMPLETE
 
 prey
 1. repulsion when predator in visual radius
+
+player:
+1. implement playing as predator
+2. implement playing as prey
+3. can only see whats within the visual cone.
+4. when a prey is in its visual cone you can move faster.
+
+
+
+
+
+
+
+
+===========================================================================================================
+control
+===========================================================================================================
+W - start mvoing
+A,D - steer
+S - stop
+
+
+
 
 ===========================================================================================================
 PREDATOR

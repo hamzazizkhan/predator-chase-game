@@ -89,7 +89,7 @@ void prey::UpdateAngleAndSpeed(predator& pred){
 }
 
 
-void prey::UpdateVelocity(predator& pred)
+void prey::UpdateVelocity()
 {
 
     vx = std::cos(angle) * speed;
@@ -113,9 +113,10 @@ prey::prey(float start_x, float start_y, float start_speed) : x(start_x),
                                             radius(20.0f),
                                             death_radius(10.0f),
                                             visual_radius(100.0f),
-                                            turn_factor(0.3f),
+                                            turn_factor(2.0f),
                                             pred_detected(false),
-                                            angle(45.0f)
+                                            angle(45.0f),
+                                            prey_move(false)
 {
     angle = angle * M_PI/180.0f;
 }
@@ -172,11 +173,21 @@ sf::CircleShape prey::VisualRadiusShape (){
 
 void prey::frame(predator& pred)
 {
-    CheckScreenEdge();
-    PredatorDetection(pred);
-    UpdateAngleAndSpeed(pred);
-    UpdateVelocity(pred);
-    UpdatePosition();
+    // simulation
+    if(!prey_player){
+        CheckScreenEdge();
+        PredatorDetection(pred);
+        UpdateAngleAndSpeed(pred);
+        UpdateVelocity();
+        UpdatePosition();
+    }else{ // player
+        if(prey_move){
+            CheckScreenEdge();
+            UpdateVelocity();
+            UpdatePosition();
+        }
+    }
+
 }
 
 void prey::PredatorDetection(predator& pred){
@@ -190,4 +201,23 @@ void prey::repulsion(predator& pred){
     float direction_vec_y =  y - pred.y ;
 
     angle = std::atan2(direction_vec_y, direction_vec_x);
+}
+
+void prey::PlayerUpdateAngle(float dt){
+    if(prey_move){
+        if (sf::Keyboard::isKeyPressed(sf::Keyboard::Key::A)){
+            angle -= turn_factor * dt;
+        }else if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::D)){
+            angle += turn_factor * dt;
+        }
+
+        // stopping prey
+        if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::S)){
+            prey_move = false;
+        }
+    }else{
+        if(sf::Keyboard::isKeyPressed(sf::Keyboard::Key::W)){
+            prey_move = true;
+        }
+    }
 }
